@@ -641,7 +641,11 @@ void WriteLevel (char *filename)
 	fwrite (&i, sizeof(i), 1, f);
 
 	// write out a function pointer for checking
+#ifdef RISCVDOS		// a program can be at another address the next time; compare the distance
+	base = (void *)((byte *)InitGame - (byte *)&mmove_reloc);
+#else
 	base = (void *)InitGame;
+#endif
 	fwrite (&base, sizeof(base), 1, f);
 
 	// write out level_locals_t
@@ -709,7 +713,13 @@ void ReadLevel (char *filename)
 
 	// check function pointer base address
 	fread (&base, sizeof(base), 1, f);
-#ifdef _WIN32
+#if defined RISCVDOS
+	if (base != (void *)((byte *)InitGame - (byte *)&mmove_reloc))
+	{
+		fclose (f);
+		gi.error ("ReadLevel: saved by another version of the program");
+	}
+#elif defined _WIN32
 	if (base != (void *)InitGame)
 	{
 		fclose (f);

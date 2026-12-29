@@ -177,6 +177,15 @@ void VID_MenuInit( void )
 {
 	static const char *resolutions[] = 
 	{
+#ifdef RISCVDOS
+		"[320 240  ]",
+		"[640 400  ]",
+		"[640 480  ]",
+		"[800 600  ]",
+		"[1024 768 ]",
+		"[1280 720 ]",
+		"[1280 1024]",
+#else
 		"[320 240  ]",
 		"[400 300  ]",
 		"[512 384  ]",
@@ -187,6 +196,7 @@ void VID_MenuInit( void )
 		"[1152 864 ]",
 		"[1280 1024]",
 		"[1600 1200]",
+#endif
 		0
 	};
 	static const char *refs[] =
@@ -212,7 +222,7 @@ void VID_MenuInit( void )
 	if ( !gl_mode )
 		gl_mode = Cvar_Get( "gl_mode", "3", 0 );
 	if ( !sw_mode )
-		sw_mode = Cvar_Get( "sw_mode", "0", 0 );
+		sw_mode = Cvar_Get( "sw_mode", SW_MODE_DEFAULT, 0 );
 	if ( !gl_ext_palettedtexture )
 		gl_ext_palettedtexture = Cvar_Get( "gl_ext_palettedtexture", "1", CVAR_ARCHIVE );
 

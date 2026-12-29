@@ -1165,6 +1165,11 @@ void S_Play(void)
 	i = 1;
 	while (i<Cmd_Argc())
 	{
+		if (strlen(Cmd_Argv(i)) + 5 > MAX_QPATH)
+		{
+			Com_Printf ("sound name too long\n");
+			return;
+		}
 		if (!strrchr(Cmd_Argv(i), '.'))
 		{
 			strcpy(name, Cmd_Argv(i));

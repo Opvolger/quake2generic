@@ -75,7 +75,9 @@ void Sys_Printf (char *fmt, ...)
 
 void Sys_Quit (void)
 {
+#ifndef RISCVDOS	// Com_Quit did it, a second time gives a message
 	CL_Shutdown ();
+#endif
 	Qcommon_Shutdown ();
     //fcntl (0, F_SETFL, fcntl (0, F_GETFL, 0) & ~FNDELAY);
 	_Exit(0);
@@ -208,6 +210,7 @@ void Sys_Mkdir(char *path)
     QG_Mkdir(path);
 }
 
+#ifndef RISCVDOS
 char * Sys_FindFirst(char *path, unsigned musthave, unsigned canhave)
 {
 	return NULL;
@@ -222,6 +225,7 @@ void Sys_FindClose(void)
 {
 	
 }
+#endif
 
 void ProcessKeyEvent(int key, qboolean down)
 {

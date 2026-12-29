@@ -77,4 +77,6 @@ For systems lacking network support, you can compile net/net_loopback.c.
 
 # platforms
 Ported platforms include Windows GDI, SDL (both software and gl),. Just look at (port_soft_gdi.c, port_soft_sdl.c, port_gl_sdl.c).
+
+DOS for RISC-V ([dos-jh7110](https://github.com/Opvolger/dos-jh7110)): the folder riscvdos, with sound. It is built by the Makefile of that project.
 Provided Makefile works for unix (MacOS and Linux tested). Visual Studio solution is also provided.

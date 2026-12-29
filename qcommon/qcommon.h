@@ -24,6 +24,12 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #include "../game/q_shared.h"
 
+#ifdef RISCVDOS
+#define SW_MODE_DEFAULT "2"		// 640x480, see other/vid_lib.c
+#else
+#define SW_MODE_DEFAULT "0"
+#endif
+
 
 #define	VERSION		3.19
 
