@@ -339,6 +339,7 @@ int main (int argc, char **argv)
 		else if (frames)
 		{
 			time = Quake2_Milliseconds () - start;
+			cls.state = ca_uninitialized;	// do not save the size of the test in config.cfg
 			CL_Shutdown ();				// text mode
 			printf ("%dx%d: %d frames %.1f seconds %.1f fps\n", vid.width, vid.height,
 				frames, time / 1000.0, frames * 1000.0 / time);

@@ -124,7 +124,11 @@ void S_Init (void)
 		Com_Printf ("not initializing.\n");
 	else
 	{
+#ifdef RISCVDOS	// 0.7 is loud, and then many sounds together are cut off
+		s_volume = Cvar_Get ("s_volume", "0.4", CVAR_ARCHIVE);
+#else
 		s_volume = Cvar_Get ("s_volume", "0.7", CVAR_ARCHIVE);
+#endif
 		s_khz = Cvar_Get ("s_khz", "11", CVAR_ARCHIVE);
 #ifdef RISCVDOS	// there is enough memory
 		s_loadas8bit = Cvar_Get ("s_loadas8bit", "0", CVAR_ARCHIVE);
