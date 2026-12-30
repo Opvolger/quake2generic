@@ -55,6 +55,8 @@ qboolean	s_registering;
 
 int			soundtime;		// sample PAIRS
 int   		paintedtime; 	// sample PAIRS
+static int	buffers;		// how often the dma buffer wrapped
+static int	oldsamplepos;
 
 // during registration it is possible to have more sounds
 // than could actually be referenced during gameplay,
@@ -155,6 +157,10 @@ void S_Init (void)
 
 		soundtime = 0;
 		paintedtime = 0;
+		// Every film restarts the sound. With the old values soundtime jumps a whole buffer ahead
+		// of what is played, and all sounds are heard that much too late
+		buffers = 0;
+		oldsamplepos = 0;
 
 		Com_Printf ("sound sampling rate: %i\n", dma.speed);
 
@@ -1090,8 +1096,6 @@ void S_Update(vec3_t origin, vec3_t forward, vec3_t right, vec3_t up)
 void GetSoundtime(void)
 {
 	int		samplepos;
-	static	int		buffers;
-	static	int		oldsamplepos;
 	int		fullsamples;
 	
 	fullsamples = dma.samples / dma.channels;
