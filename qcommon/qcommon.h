@@ -35,7 +35,12 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #define	BASEDIRNAME	"baseq2"
 
-#ifdef WIN32
+#ifdef RISCVDOS		// before __linux__, which the compiler defines too
+
+#define BUILDSTRING "RISC-V DOS"
+#define CPUSTRING "riscv64"
+
+#elif defined WIN32
 
 #ifdef NDEBUG
 #define BUILDSTRING "Win32 RELEASE"
