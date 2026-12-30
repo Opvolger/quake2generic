@@ -163,11 +163,20 @@ static int ExtendedKey (int scan)
 	}
 }
 
+// a turn of the wheel is a key that goes down and up; default.cfg does not know the wheel
+static void Wheel (int key, char *binding)
+{
+	if (!keybindings[key])
+		Key_SetBinding (key, binding);
+	Quake2_SendKey (key, true);
+	Quake2_SendKey (key, false);
+}
+
 static void HandleInput (void)
 {
 	static int	old_buttons;
 	unsigned	event;
-	int			i, n, key, buttons, changed;
+	int			i, n, key, buttons, changed, wheel;
 
 	for (n=0 ; n<32 && (event = bios_key_event ()) != 0 ; n++)
 	{
@@ -175,7 +184,11 @@ static void HandleInput (void)
 		if (key)
 			Quake2_SendKey (key, !(event & KEY_RELEASED));
 	}
-	buttons = bios_mouse_buttons ();
+	wheel = bios_mouse_wheel (&buttons);
+	for ( ; wheel<0 ; wheel++)
+		Wheel (K_MWHEELUP, "weapprev");
+	for ( ; wheel>0 ; wheel--)
+		Wheel (K_MWHEELDOWN, "weapnext");
 	changed = buttons ^ old_buttons;
 	old_buttons = buttons;
 	for (i=0 ; i<3 ; i++)
