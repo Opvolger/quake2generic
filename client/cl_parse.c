@@ -415,6 +415,8 @@ void CL_LoadClientinfo (clientinfo_t *ci, char *s)
 	else
 	{
 		// isolate the model name
+		if (strlen(s) >= sizeof(model_name))
+			s = "male/grunt";
 		strcpy (model_name, s);
 		t = strstr(model_name, "/");
 		if (!t)
@@ -525,6 +527,9 @@ void CL_ParseConfigString (void)
 	if (i < 0 || i >= MAX_CONFIGSTRINGS)
 		Com_Error (ERR_DROP, "configstring > MAX_CONFIGSTRINGS");
 	s = MSG_ReadString(&net_message);
+	// long ones go on in the next strings, but not past the last
+	if (strlen(s) >= sizeof(cl.configstrings) - i * sizeof(cl.configstrings[0]))
+		Com_Error (ERR_DROP, "configstring too long");
 	strcpy (cl.configstrings[i], s);
 
 	// do something apropriate 

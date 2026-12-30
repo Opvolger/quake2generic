@@ -3455,6 +3455,14 @@ static qboolean PlayerConfig_ScanDirectories( void )
 	/*
 	** get a list of directories
 	*/
+#ifdef RISCVDOS
+	// the names of these files are too long for DOS, so they are only in PAK files
+	extern char **FS_ListPakFiles( char *, char *, int * );
+
+	dirnames = FS_ListPakFiles( "players/", "/tris.md2", &ndirs );
+	for ( i = 0; i < ndirs - 1; i++ )
+		*strrchr( dirnames[i], '/' ) = 0;
+#else
 	do 
 	{
 		path = FS_NextPath( path );
@@ -3463,6 +3471,7 @@ static qboolean PlayerConfig_ScanDirectories( void )
 		if ( ( dirnames = FS_ListFiles( findname, &ndirs, SFF_SUBDIR, 0 ) ) != 0 )
 			break;
 	} while ( path );
+#endif
 
 	if ( !dirnames )
 		return false;
@@ -3486,6 +3495,10 @@ static qboolean PlayerConfig_ScanDirectories( void )
 		if ( dirnames[i] == 0 )
 			continue;
 
+#ifdef RISCVDOS
+		Com_sprintf( scratch, sizeof( scratch ), "%s/", dirnames[i] );
+		pcxnames = FS_ListPakFiles( scratch, ".pcx", &npcxfiles );
+#else
 		// verify the existence of tris.md2
 		strcpy( scratch, dirnames[i] );
 		strcat( scratch, "/tris.md2" );
@@ -3502,6 +3515,7 @@ static qboolean PlayerConfig_ScanDirectories( void )
 		strcpy( scratch, dirnames[i] );
 		strcat( scratch, "/*.pcx" );
 		pcxnames = FS_ListFiles( scratch, &npcxfiles, 0, SFF_SUBDIR | SFF_HIDDEN | SFF_SYSTEM );
+#endif
 
 		if ( !pcxnames )
 		{

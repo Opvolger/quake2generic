@@ -728,6 +728,38 @@ char **FS_ListFiles( char *findname, int *numfiles, unsigned musthave, unsigned 
 }
 
 /*
+** FS_ListPakFiles
+**
+** As FS_ListFiles, for all files in PAK files whose name has this start and this end
+*/
+char **FS_ListPakFiles( char *start, char *end, int *numfiles )
+{
+	searchpath_t *search;
+	char **list = NULL, *name;
+	int i, k, n = 0;
+
+	for ( search = fs_searchpaths; search; search = search->next )
+	{
+		for ( i = 0; search->pack && i < search->pack->numfiles; i++ )
+		{
+			name = search->pack->files[i].name;
+			if ( strlen( name ) < strlen( start ) + strlen( end ) || strncmp( name, start, strlen( start ) )
+				|| strcmp( name + strlen( name ) - strlen( end ), end ) )
+				continue;
+			for ( k = 0; k < n && strcmp( list[k], name ); k++ )
+				;
+			if ( k < n )
+				continue;		// also in another PAK file
+			list = realloc( list, sizeof( char * ) * ( n + 2 ) );
+			list[n++] = strdup( name );
+			list[n] = NULL;			// the guard, it counts as in FS_ListFiles
+		}
+	}
+	*numfiles = n + 1;
+	return list;
+}
+
+/*
 ** FS_Dir_f
 */
 void FS_Dir_f( void )
